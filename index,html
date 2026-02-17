@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>居酒屋 萬代 | 鹿児島 離島の漢飯</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #0a0a0a; color: #ffffff; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .bg-wood { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://placehold.co/1920x1080?text=Dark+Wood+Texture'); }
+    </style>
+</head>
+<body x-data="{ open: false }">
+
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="text-2xl font-900 tracking-tighter">居酒屋 <span class="text-yellow-500">萬代</span></div>
+                <div class="hidden md:flex space-x-8 text-sm font-bold">
+                    <a href="#concept" class="hover:text-yellow-500 transition">漢飯のこだわり</a>
+                    <a href="#menu" class="hover:text-yellow-500 transition">お品書き</a>
+                    <a href="#info" class="hover:text-yellow-500 transition">店舗情報</a>
+                    <a href="#access" class="hover:text-yellow-500 transition">アクセス</a>
+                </div>
+                <div>
+                    <a href="tel:000-0000-0000" class="bg-yellow-600 hover:bg-yellow-500 text-white px-6 py-2 rounded-full font-bold transition duration-300">
+                        席を確認する
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://placehold.co/1920x1080?text=Hero+Izakaya+Interior" alt="離島の居酒屋の力強い厨房風景、炎が上がる調理シーン" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black"></div>
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <p class="text-yellow-500 font-bold tracking-[0.5em] mb-4 fade-in">KAGOSHIMA ISLE DINING</p>
+            <h1 class="text-5xl md:text-8xl font-black mb-6 leading-tight fade-in">
+                離島で喰らう、<br><span class="text-yellow-500">究極の漢飯。</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto text-gray-300 fade-in">
+                鹿児島の荒波が育てた鮮魚と、豪快な肉料理。<br>
+                飾らない、気取らない。胃袋を満たす本物がここにある。
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 fade-in">
+                <a href="#reserve" class="bg-white text-black px-10 py-4 rounded-sm font-black text-lg hover:bg-yellow-500 transition-colors">今すぐ来店予約</a>
+                <a href="#menu" class="border border-white px-10 py-4 rounded-sm font-black text-lg hover:bg-white/10 transition">メニューを見る</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-zinc-900">
+        <div class="max-w-5xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16 underline decoration-yellow-500 decoration-4 underline-offset-8">観光で来られた皆様へ</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-black p-8 rounded-lg border border-zinc-800 text-center">
+                    <i class="fas fa-map-marked-alt text-4xl text-yellow-500 mb-6"></i>
+                    <h3 class="font-bold mb-4">地元の店は入りにくい？</h3>
+                    <p class="text-sm text-gray-400">離島の夜は不安かもしれませんが、萬代は観光客の方も大歓迎。一見さん、お一人様も温かく迎えます。</p>
+                </div>
+                <div class="bg-black p-8 rounded-lg border border-zinc-800 text-center">
+                    <i class="fas fa-fish text-4xl text-yellow-500 mb-6"></i>
+                    <h3 class="font-bold mb-4">本当の「地元飯」はどこ？</h3>
+                    <p class="text-sm text-gray-400">ガイドブックにない、島人が本当に旨いと唸る「漢の味」をご提供。獲れたての鮮度は離島ならでは。</p>
+                </div>
+                <div class="bg-black p-8 rounded-lg border border-zinc-800 text-center">
+                    <i class="fas fa-utensils text-4xl text-yellow-500 mb-6"></i>
+                    <h3 class="font-bold mb-4">ボリュームが足りない？</h3>
+                    <p class="text-sm text-gray-400">「漢飯」の名の通り、一皿の満足度に妥協なし。旅の疲れを吹き飛ばすスタミナ料理が揃っています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="concept" class="py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 relative">
+                <img src="https://placehold.co/800x1000?text=Sashimi+Platter" alt="豪快に盛り付けられた地魚の刺身盛り合わせ" class="rounded-lg shadow-2xl">
+                <div class="absolute -bottom-6 -right-6 bg-yellow-600 p-8 hidden md:block">
+                    <p class="text-2xl font-black">離島直送、<br>鮮度という贅沢。</p>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <span class="text-yellow-500 font-bold mb-2 block">OUR PRIDE</span>
+                <h2 class="text-4xl font-black mb-8">「旨い」に、理屈はいらない。</h2>
+                <div class="space-y-6 text-gray-300">
+                    <p>鹿児島の離島、その荒々しくも豊かな自然が萬代の食材供給元です。店主自ら目利きした魚、島の土が育てた野菜。それらを豪快に、かつ丁寧に仕上げるのが「萬代流」です。</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-500 mt-1 mr-3"></i>
+                            <div><strong>島焼酎の品揃え：</strong> 料理に合う厳選された銘柄を常備。</div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-500 mt-1 mr-3"></i>
+                            <div><strong>秘伝のタレ：</strong> 創業以来守り続ける、肉料理に欠かせない味。</div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-yellow-500 mt-1 mr-3"></i>
+                            <div><strong>清潔な空間：</strong> 黒を基調としたシックで落ち着く店内。</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-black mb-16">お品書き</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="https://placehold.co/400x500?text=Signature+Bowl" alt="どんぶりからはみ出すほどの特製海鮮丼" class="w-full h-80 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div class="text-left">
+                            <h4 class="font-bold text-xl">萬代 漢の海鮮丼</h4>
+                            <p class="text-yellow-500">¥1,800</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="https://placehold.co/400x500?text=Grilled+Meat" alt="鉄板でジュージューと音を立てる豪快な黒豚の炭火焼き" class="w-full h-80 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div class="text-left">
+                            <h4 class="font-bold text-xl">鹿児島黒豚 炭火焼</h4>
+                            <p class="text-yellow-500">¥1,500</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="https://placehold.co/400x500?text=Local+Sake" alt="カウンターに並ぶ多数の鹿児島芋焼酎のボトル" class="w-full h-80 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div class="text-left">
+                            <h4 class="font-bold text-xl">離島の厳選焼酎</h4>
+                            <p class="text-yellow-500">¥500〜</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-lg">
+                    <img src="https://placehold.co/400x500?text=Daily+Specials" alt="その日のおすすめが書かれた手書きの黒板" class="w-full h-80 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent flex items-end p-6">
+                        <div class="text-left">
+                            <h4 class="font-bold text-xl">本日の一品</h4>
+                            <p class="text-yellow-500">時価</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-12">お客様の声</h2>
+            <div class="grid md:grid-cols-2 gap-8 italic text-gray-300">
+                <blockquote class="bg-zinc-800 p-8 rounded-xl relative">
+                    <p class="mb-4">「出張で訪れましたが、ここの海鮮の鮮度には驚きました。まさに"漢飯"というボリュームで大満足です。」</p>
+                    <footer class="text-yellow-500 font-bold text-sm">— 30代・男性 (会社員)</footer>
+                </blockquote>
+                <blockquote class="bg-zinc-800 p-8 rounded-xl relative">
+                    <p class="mb-4">「お店の雰囲気がかっこよくて、女性同士でも楽しめました。島焼酎の種類が豊富でついつい飲みすぎてしまいます。」</p>
+                    <footer class="text-yellow-500 font-bold text-sm">— 20代・女性 (観光客)</footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserve" class="py-24 bg-wood relative">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl font-black mb-6 italic">今夜、最高の宴を。</h2>
+            <p class="mb-12 text-lg">観光客の方は特に、事前にお席の確認をおすすめしております。</p>
+            <div class="bg-black/90 p-10 rounded-2xl shadow-2xl border border-white/20">
+                <div class="grid md:grid-cols-2 gap-8 mb-8 text-left">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">お名前</label>
+                        <input type="text" class="w-full bg-zinc-800 border-none p-3 rounded" placeholder="万代 太郎">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">電話番号</label>
+                        <input type="tel" class="w-full bg-zinc-800 border-none p-3 rounded" placeholder="090-0000-0000">
+                    </div>
+                </div>
+                <button class="w-full bg-yellow-600 hover:bg-yellow-500 text-white font-black py-4 rounded transition-all transform hover:scale-[1.02]">
+                    空席確認・予約リクエストを送信
+                </button>
+                <p class="mt-6 text-sm text-gray-400">
+                    <i class="fas fa-phone mr-2"></i> お急ぎの方はお電話にて： <a href="tel:000-0000-0000" class="text-white font-bold underline">000-0000-0000</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="info" class="bg-black pt-20 pb-10 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div class="lg:col-span-2">
+                <h3 class="text-2xl font-black mb-6">居酒屋 萬代</h3>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    鹿児島県〇〇島〇〇町123-45<br>
+                    営業時間：17:30 〜 23:00 (L.O. 22:30)<br>
+                    定休日：不定休（お電話にてご確認ください）
+                </p>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 italic">Frequently Asked Questions</h4>
+                <ul class="text-sm text-gray-400 space-y-4">
+                    <li>Q: クレジットカードは使えますか？<br>A: はい、主要カードと各種QR決済に対応しています。</li>
+                    <li>Q: 貸切は可能ですか？<br>A: 15名様以上から承っております。</li>
+                </ul>
+            </div>
+            <div id="access">
+                <h4 class="font-bold mb-6 italic">Location</h4>
+                <div class="w-full h-48 rounded overflow-hidden">
+                    <img src="https://placehold.co/400x300?text=Map+Placeholder" alt="店舗の周辺地図" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-zinc-600 text-xs border-t border-zinc-900 pt-10">
+            &copy; 2026 IZAKAYA BANDAI. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Simple Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
